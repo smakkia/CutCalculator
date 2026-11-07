@@ -45,8 +45,7 @@ class ArchivioMagazzino(private val file: Path, catalogo: Catalogo) {
             it.profilo.codice + SEP + it.colore.nome() + SEP + it.lunghezza + SEP + it.quantita
         }
         try {
-            file.parent?.let { Files.createDirectories(it) }
-            Files.write(file, righe, StandardCharsets.UTF_8)
+            scriviSicuro(file, righe)
         } catch (scrittura: IOException) {
             throw UncheckedIOException("Impossibile salvare il magazzino su $file", scrittura)
         }

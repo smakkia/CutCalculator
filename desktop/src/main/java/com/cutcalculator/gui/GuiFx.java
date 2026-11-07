@@ -12,9 +12,11 @@ import com.cutcalculator.persistenza.ArchivioImpostazioni;
 import com.cutcalculator.persistenza.ArchivioMagazzino;
 import com.cutcalculator.persistenza.ArchivioOrdini;
 import com.cutcalculator.persistenza.ArchivioRipristino;
+import com.cutcalculator.persistenza.CartellaDati;
 import com.cutcalculator.pianificazione.EvasioneOrdini;
 import com.cutcalculator.preventivo.Preventivo;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.collections.ListChangeListener;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -26,6 +28,7 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Realizzazione grafica di {@link View}: monta la finestra JavaFX sopra lo stesso
@@ -40,7 +43,8 @@ import java.util.List;
  */
 public final class GuiFx extends Application implements View {
 
-    private static final Path CARTELLA_DATI = Path.of("dati");
+    // La cartella vecchia era dati/ accanto all'eseguibile: al primo avvio i suoi file traslocano.
+    private static final Path CARTELLA_DATI = CartellaDati.prepara(CartellaDati.desktop(), Path.of("dati"));
     private static final Path FILE_MAGAZZINO = CARTELLA_DATI.resolve("magazzino.csv");
     private static final Path FILE_ORDINI = CARTELLA_DATI.resolve("ordini.csv");
     private static final Path FILE_IMPOSTAZIONI = CARTELLA_DATI.resolve("impostazioni.properties");
@@ -56,8 +60,22 @@ public final class GuiFx extends Application implements View {
         ArchivioMagazzino archivio = new ArchivioMagazzino(FILE_MAGAZZINO, catalogo);
         ArchivioOrdini archivioOrdini = new ArchivioOrdini(FILE_ORDINI, catalogo);
         ArchivioImpostazioni impostazioni = new ArchivioImpostazioni(FILE_IMPOSTAZIONI);
-        avvia(new Controller(catalogo, archivio, archivioOrdini, impostazioni,
-                new ArchivioCalcoli(CARTELLA_DATI), new ArchivioRipristino(CARTELLA_DATI, catalogo)));
+        Controller controller;
+        try {
+            controller = new Controller(catalogo, archivio, archivioOrdini, impostazioni,
+                    new ArchivioCalcoli(CARTELLA_DATI), new ArchivioRipristino(CARTELLA_DATI, catalogo));
+        } catch (RuntimeException illeggibile) {
+            // ⚠️ L'exe non ha console: senza questo avviso un file dati rovinato chiudeva l'app in
+            // silenzio, e sembrava che non si aprisse più.
+            Dialoghi.errore("CutCalculator non riesce a partire",
+                    Objects.requireNonNullElse(illeggibile.getMessage(), illeggibile.toString())
+                            + "\n\nSuccede se il PC si è spento mentre l'app salvava. Sposta il file "
+                            + "indicato fuori da " + CARTELLA_DATI + " (non cancellarlo: si può "
+                            + "recuperare) e riapri CutCalculator.");
+            Platform.exit();
+            return;
+        }
+        avvia(controller);
     }
 
     /**

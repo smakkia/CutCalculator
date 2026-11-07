@@ -49,8 +49,7 @@ class ArchivioRipristino(cartella: Path, catalogo: Catalogo) {
      */
     fun salva(ordini: List<String>, magazzino: List<Avanzo>) {
         try {
-            fileOrdini.parent?.let { Files.createDirectories(it) }
-            Files.write(fileOrdini, ordini, StandardCharsets.UTF_8)
+            scriviSicuro(fileOrdini, ordini)
         } catch (scrittura: IOException) {
             throw UncheckedIOException(
                 "Impossibile salvare il punto di ripristino su $fileOrdini", scrittura

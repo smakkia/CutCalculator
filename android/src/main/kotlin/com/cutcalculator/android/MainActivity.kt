@@ -1,5 +1,6 @@
 package com.cutcalculator.android
 
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -20,6 +21,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -42,7 +44,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            AppCutCalculator()
+            SchermataAccessoFile {
+                AppCutCalculator()
+            }
         }
     }
 }
@@ -59,7 +63,11 @@ private enum class Scheda(val etichetta: String, val icona: ImageVector) {
 @Composable
 fun AppCutCalculator(vm: CutCalculatorViewModel = viewModel()) {
     val contesto = LocalContext.current
-    val schema = remember(contesto) { dynamicLightColorScheme(contesto) }
+    // I colori dinamici leggono colori di sistema che esistono solo da Android 12: prima, crash.
+    val schema = remember(contesto) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) dynamicLightColorScheme(contesto)
+        else lightColorScheme()
+    }
     var scheda by remember { mutableStateOf(Scheda.ORDINI) }
     val snackbar = remember { SnackbarHostState() }
 

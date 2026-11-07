@@ -34,9 +34,9 @@ tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
 }
 
-// ⚠️ workingDir sulla radice: CliApp e GuiFx cercano la cartella `dati/` **relativa alla cartella
-// di lavoro**. Senza questa riga Gradle partirebbe da desktop/ e l'app si creerebbe un magazzino
-// vuoto tutto suo, lasciando i dati veri dove sono.
+// workingDir sulla radice: i dati ora stanno in %APPDATA%\CutCalculator (vedi CartellaDati), ma al
+// primo avvio CliApp e GuiFx ci traslocano la vecchia `dati/` **relativa alla cartella di lavoro**.
+// Senza questa riga Gradle partirebbe da desktop/ e quel trasloco non troverebbe niente.
 tasks.named<JavaExec>("run") {
     standardInput = System.`in`   // la CLI e' interattiva: senza, Gradle le chiude subito lo stdin
     workingDir = rootProject.projectDir

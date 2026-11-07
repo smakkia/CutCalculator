@@ -1,6 +1,7 @@
 package com.cutcalculator.android
 
 import android.app.Application
+import android.os.Environment
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.neverEqualPolicy
@@ -25,6 +26,7 @@ import com.cutcalculator.persistenza.ArchivioMagazzino
 import com.cutcalculator.persistenza.ArchivioOrdini
 import com.cutcalculator.persistenza.ArchivioRipristino
 import com.cutcalculator.persistenza.CalcoloOrdine
+import com.cutcalculator.persistenza.CartellaDati
 import com.cutcalculator.pianificazione.EvasioneOrdini
 
 /**
@@ -36,8 +38,9 @@ import com.cutcalculator.pianificazione.EvasioneOrdini
  * segnale con cui Compose ricompone. Lo stato "vero" resta comunque su disco, perché ogni modifica
  * viene già persistita da sé.
  *
- * I dati stanno in `filesDir/dati`, la sandbox privata dell'app: stessi file CSV del desktop, stesso
- * formato, solo in un'altra cartella.
+ * I dati stanno in `Documenti/CutCalculator`, fuori dalla sandbox dell'app, così sopravvivono a una
+ * disinstallazione: stessi file CSV del desktop, stesso formato, solo in un'altra cartella. Il
+ * permesso per arrivarci lo chiede [SchermataAccessoFile] **prima** che questo ViewModel nasca.
  */
 class CutCalculatorViewModel(app: Application) : AndroidViewModel(app) {
 
@@ -103,7 +106,14 @@ class CutCalculatorViewModel(app: Application) : AndroidViewModel(app) {
         private set
 
     init {
-        val cartella = app.filesDir.toPath().resolve("dati")
+        // Deprecato da Android 10 per chi non ha l'accesso a tutti i file: noi ce l'abbiamo.
+        @Suppress("DEPRECATION")
+        val documenti = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS)
+        // La vecchia cartella era nella sandbox: al primo avvio i suoi file traslocano.
+        val cartella = CartellaDati.prepara(
+            documenti.toPath().resolve("CutCalculator"),
+            app.filesDir.toPath().resolve("dati")
+        )
         controller = Controller(
             catalogo,
             ArchivioMagazzino(cartella.resolve("magazzino.csv"), catalogo),

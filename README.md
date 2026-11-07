@@ -21,6 +21,10 @@ produce distinta, piano di taglio e preventivo.
 Il magazzino degli avanzi è persistito: i ritagli lunghi rientrano da soli dopo ogni calcolo e sono
 disponibili per i lavori successivi.
 
+I dati stanno fuori dall'app, così restano anche se la disinstalli e reinstalli: su Windows in
+`%APPDATA%\CutCalculator`, su Android in `Documenti/CutCalculator`. Su Android, al primo avvio e dopo
+ogni reinstallazione, l'app chiede l'**accesso a tutti i file** per raggiungere quella cartella.
+
 Catalogo incluso: i quattro sistemi **Twin RX 700**, **CX 700**, **SX 110** e **SX 120**, con le
 relative varianti di telaio e anta.
 

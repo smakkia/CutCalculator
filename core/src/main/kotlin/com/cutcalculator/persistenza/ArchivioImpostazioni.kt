@@ -3,6 +3,7 @@ package com.cutcalculator.persistenza
 import com.cutcalculator.app.Unita
 import com.cutcalculator.ottimizzatore.Strategia
 import java.io.IOException
+import java.io.StringWriter
 import java.io.UncheckedIOException
 import java.nio.charset.StandardCharsets
 import java.nio.file.Files
@@ -64,10 +65,9 @@ class ArchivioImpostazioni(private val file: Path) {
 
     private fun scrivi(impostazioni: Properties) {
         try {
-            file.parent?.let { Files.createDirectories(it) }
-            Files.newBufferedWriter(file, StandardCharsets.UTF_8).use {
-                impostazioni.store(it, "Impostazioni di CutCalculator")
-            }
+            val testo = StringWriter()
+            impostazioni.store(testo, "Impostazioni di CutCalculator")
+            scriviSicuro(file, testo.toString())
         } catch (scrittura: IOException) {
             throw UncheckedIOException("Impossibile salvare le impostazioni su $file", scrittura)
         }

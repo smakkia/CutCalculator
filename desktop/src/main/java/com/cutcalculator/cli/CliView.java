@@ -30,6 +30,7 @@ import com.cutcalculator.pianificazione.DistintaOrdine;
 import com.cutcalculator.pianificazione.EvasioneOrdini;
 import com.cutcalculator.pianificazione.QuotaOrdine;
 import com.cutcalculator.persistenza.CalcoloOrdine;
+import com.cutcalculator.persistenza.CartellaDati;
 import com.cutcalculator.preventivo.Preventivo;
 import com.cutcalculator.preventivo.RigaProfilo;
 import com.cutcalculator.preventivo.RigaVetro;
@@ -92,7 +93,7 @@ public final class CliView implements View {
             System.out.printf("%n!! ATTENZIONE: %s del file ordini non %s riconosciut%s"
                             + " (tipologia non piu' nel catalogo, o dati malformati).%n"
                             + "   Andra%s persa alla prima modifica, perche' gli ordini si"
-                            + " risalvano da soli: correggi dati/ordini.csv prima di continuare.%n",
+                            + " risalvano da soli: correggi ordini.csv in " + CartellaDati.desktop() + " prima di continuare.%n",
                     conta(scartate, "riga", "righe"),
                     scartate == 1 ? "e' stata" : "sono state",
                     scartate == 1 ? "a" : "e",

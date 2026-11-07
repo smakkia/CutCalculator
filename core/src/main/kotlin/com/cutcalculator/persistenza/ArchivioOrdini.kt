@@ -101,8 +101,7 @@ class ArchivioOrdini(private val file: Path, private val catalogo: Catalogo) {
             }
         }
         try {
-            file.parent?.let { Files.createDirectories(it) }
-            Files.write(file, righe, StandardCharsets.UTF_8)
+            scriviSicuro(file, righe)
         } catch (scrittura: IOException) {
             throw UncheckedIOException("Impossibile salvare gli ordini su $file", scrittura)
         }

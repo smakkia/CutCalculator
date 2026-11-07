@@ -119,8 +119,7 @@ class ArchivioCalcoli(private val cartella: Path) {
                 }
             }
             righe.addAll(nuove)
-            Files.createDirectories(cartella)
-            Files.write(file, righe, StandardCharsets.UTF_8)
+            scriviSicuro(file, righe)
         } catch (errore: IOException) {
             throw UncheckedIOException("Impossibile salvare i calcoli su $file", errore)
         }

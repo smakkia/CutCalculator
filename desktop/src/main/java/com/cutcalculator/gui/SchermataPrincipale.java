@@ -8,6 +8,7 @@ import com.cutcalculator.dominio.Ordine;
 import com.cutcalculator.dominio.Tipologia;
 import com.cutcalculator.ottimizzatore.PianoDiTaglio;
 import com.cutcalculator.ottimizzatore.Strategia;
+import com.cutcalculator.persistenza.CartellaDati;
 import com.cutcalculator.pianificazione.DistintaOrdine;
 import com.cutcalculator.pianificazione.EvasioneOrdini;
 import com.cutcalculator.preventivo.Preventivo;
@@ -70,7 +71,7 @@ public final class SchermataPrincipale {
                     scartate + " righe del file ordini non sono state riconosciute (tipologia non "
                             + "più nel catalogo, o dati malformati).\n\nVerranno perse alla prima "
                             + "modifica, perché gli ordini si risalvano da soli: correggi "
-                            + "dati/ordini.csv prima di continuare.");
+                            + "ordini.csv in " + CartellaDati.desktop() + " prima di continuare.");
         }
     }
 
