@@ -115,6 +115,7 @@ public final class GuiFx extends Application implements View {
         Icone.applica(finestra);
         finestra.setScene(new Scene(radice, 1280, 720));
         finestra.show();
+        Aggiornatore.controlla(finestra);
     }
 
     // --- Viste sui dati: deleghe alla schermata principale ------------------------------

@@ -1,5 +1,6 @@
 package com.cutcalculator.android
 
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -31,6 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.FileProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
 
 /**
@@ -81,7 +83,31 @@ fun AppCutCalculator(vm: CutCalculatorViewModel = viewModel()) {
         }
     }
 
+    // Un APK appena scaricato va all'installatore di sistema, che chiede conferma e sostituisce l'app.
+    val apk = vm.apkScaricato
+    LaunchedEffect(apk) {
+        if (apk != null) {
+            val indirizzo = FileProvider.getUriForFile(contesto, "${contesto.packageName}.aggiornamenti", apk)
+            contesto.startActivity(
+                Intent(Intent.ACTION_VIEW)
+                    .setDataAndType(indirizzo, "application/vnd.android.package-archive")
+                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            )
+            vm.apkAperto()
+        }
+    }
+
     MaterialTheme(colorScheme = schema) {
+        vm.aggiornamento?.let { nuovo ->
+            DialogoConferma(
+                titolo = "Aggiornamento disponibile",
+                testo = "È uscita la versione ${nuovo.versione}. Scaricarla e installarla? " +
+                        "I dati restano dove sono.",
+                azione = "Aggiorna",
+                annulla = vm::ignoraAggiornamento,
+                conferma = vm::scaricaAggiornamento
+            )
+        }
         Scaffold(
             topBar = { TopAppBar(title = { Text("CutCalculator") }) },
             snackbarHost = { SnackbarHost(snackbar) },

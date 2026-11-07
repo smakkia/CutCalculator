@@ -7,6 +7,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.neverEqualPolicy
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
+import com.cutcalculator.aggiornamento.Aggiornamenti
+import com.cutcalculator.aggiornamento.Aggiornamento
 import com.cutcalculator.app.Controller
 import com.cutcalculator.app.Unita
 import com.cutcalculator.catalogo.Catalogo
@@ -28,6 +30,8 @@ import com.cutcalculator.persistenza.ArchivioRipristino
 import com.cutcalculator.persistenza.CalcoloOrdine
 import com.cutcalculator.persistenza.CartellaDati
 import com.cutcalculator.pianificazione.EvasioneOrdini
+import java.io.File
+import kotlin.concurrent.thread
 
 /**
  * Il ponte fra le schermate Compose e il [Controller] di `:core` — lo **stesso** che usano la CLI e
@@ -105,6 +109,14 @@ class CutCalculatorViewModel(app: Application) : AndroidViewModel(app) {
     var strategia by mutableStateOf(Strategia.PREDEFINITA)
         private set
 
+    /** Una versione più nuova trovata su GitHub all'avvio: finché c'è, la UI propone di installarla. */
+    var aggiornamento by mutableStateOf<Aggiornamento?>(null)
+        private set
+
+    /** L'APK scaricato, che la UI passa all'installatore di sistema e poi consuma con [apkAperto]. */
+    var apkScaricato by mutableStateOf<File?>(null)
+        private set
+
     init {
         // Deprecato da Android 10 per chi non ha l'accesso a tutti i file: noi ce l'abbiamo.
         @Suppress("DEPRECATION")
@@ -127,6 +139,16 @@ class CutCalculatorViewModel(app: Application) : AndroidViewModel(app) {
         if (scartate > 0) {
             messaggio = "$scartate righe del file ordini non sono state lette: correggile prima di " +
                     "modificare qualcosa, o il prossimo salvataggio le cancellera'."
+        }
+        app.packageManager.getPackageInfo(app.packageName, 0).versionName?.let { installata ->
+            // ⚠️ Su Android un'eccezione non presa in un thread chiude l'app: un controllo facoltativo
+            // non deve poterlo fare. Senza rete si riprova al prossimo avvio.
+            thread {
+                try {
+                    aggiornamento = Aggiornamenti.cerca(installata, "-android.apk")
+                } catch (_: Exception) {
+                }
+            }
         }
     }
 
@@ -332,6 +354,33 @@ class CutCalculatorViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun testoMisura(mm: Double?): String =
         if (mm == null || mm <= 0) "" else unita.formatta(mm)
+
+    // --- Aggiornamenti -----------------------------------------------------------------
+
+    /** Scarica l'APK nella cache; a download finito [apkScaricato] dice alla UI di installarlo. */
+    fun scaricaAggiornamento() {
+        val nuovo = aggiornamento ?: return
+        aggiornamento = null
+        messaggio = "Download della versione ${nuovo.versione}…"
+        val apk = File(getApplication<Application>().cacheDir, "CutCalculator.apk")
+        thread {
+            try {
+                Aggiornamenti.scarica(nuovo.indirizzo, apk.toPath())
+                apkScaricato = apk
+            } catch (errore: Exception) {
+                messaggio = "Aggiornamento non riuscito: ${errore.message}"
+            }
+        }
+    }
+
+    /** "Più tardi": per questa sessione non si chiede più, al prossimo avvio sì. */
+    fun ignoraAggiornamento() {
+        aggiornamento = null
+    }
+
+    fun apkAperto() {
+        apkScaricato = null
+    }
 
     // --- Infrastruttura -----------------------------------------------------------------
 
