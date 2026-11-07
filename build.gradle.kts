@@ -22,7 +22,7 @@ plugins {
 }
 
 group = "com.cutcalculator"
-version = "0.7.0"
+version = "0.7.1"
 
 // Scorciatoie per non dover ricordare il modulo: `./gradlew run` continua a fare quel che faceva.
 tasks.register("run") {
