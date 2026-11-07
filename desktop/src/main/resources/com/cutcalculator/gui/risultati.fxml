@@ -17,7 +17,7 @@
             fx:controller="com.cutcalculator.gui.SchermataRisultati">
     <top>
         <Label fx:id="titolo" text="Nessun calcolo ancora: apri il tab Ordini e calcola."
-               style="-fx-font-weight: bold;">
+               styleClass="titolo">
             <padding>
                 <Insets top="10.0" right="12.0" bottom="8.0" left="12.0"/>
             </padding>
@@ -132,7 +132,7 @@
                                     </padding>
                                     <children>
                                         <Label fx:id="totaliPreventivo" text=""/>
-                                        <Label fx:id="costiPreventivo" text="" style="-fx-font-weight: bold;"/>
+                                        <Label fx:id="costiPreventivo" text="" styleClass="totale"/>
                                     </children>
                                 </VBox>
                             </bottom>

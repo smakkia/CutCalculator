@@ -17,7 +17,7 @@
             fx:controller="com.cutcalculator.gui.SchermataCalcolo"
             prefWidth="820.0" prefHeight="520.0">
     <top>
-        <Label fx:id="avviso" text="" wrapText="true" style="-fx-text-fill: #b34700;">
+        <Label fx:id="avviso" text="" wrapText="true" styleClass="avviso">
             <padding>
                 <Insets top="10.0" right="12.0" bottom="4.0" left="12.0"/>
             </padding>
@@ -75,7 +75,7 @@
             </padding>
             <children>
                 <Label fx:id="riepilogo" text=""/>
-                <Label fx:id="prezzoTotale" text="" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
+                <Label fx:id="prezzoTotale" text="" styleClass="totale"/>
             </children>
         </VBox>
     </bottom>

@@ -14,6 +14,13 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
+// ⚠️ JavaFX 25 vuole Java 23+, ma shell e IntelliJ lanciano Gradle col JAVA_HOME (qui JDK 21):
+// con la toolchain il modulo si compila, si testa e si avvia sempre col JDK 25, chiunque lanci
+// Gradle. Il JDK 25 va installato: Gradle lo cerca fra quelli presenti, non lo scarica.
+kotlin {
+    jvmToolchain(25)
+}
+
 javafx {
     version = "25.0.1"
     modules = listOf("javafx.controls", "javafx.fxml")

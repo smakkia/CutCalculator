@@ -57,7 +57,7 @@
                         <TextField fx:id="campoColore" promptText="bianco, bronzo, RAL9010..."
                                    GridPane.rowIndex="1" GridPane.columnIndex="1"/>
                         <Label text="Lunghezza" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
-                        <HBox spacing="8.0" GridPane.rowIndex="1" GridPane.columnIndex="3">
+                        <HBox spacing="8.0" alignment="CENTER_LEFT" GridPane.rowIndex="1" GridPane.columnIndex="3">
                             <children>
                                 <TextField fx:id="campoLunghezza" prefWidth="120.0" promptText="mm"/>
                                 <Label text="Quantita'"/>

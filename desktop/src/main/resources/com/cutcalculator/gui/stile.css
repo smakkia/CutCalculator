@@ -1,0 +1,163 @@
+/*
+  L'aspetto dell'app: Modena di JavaFX reso piatto e chiaro, con un solo colore d'accento.
+  Lo prende ogni finestra, dialoghi compresi (vedi GuiFx.applicaStile).
+
+  Si cambiano soprattutto i colori "di ricerca" su .root (-fx-base, -fx-accent...): i controlli
+  tengono così hover, focus e disabilitato di Modena senza riscriverli uno per uno.
+  ⚠️ Uno sfondo scritto qui su un controllo vince su TUTTI i suoi stati Modena (:hover,
+  :focused...): chi lo fa deve riscrivere anche quelli, come per i tab qui sotto.
+*/
+
+.root {
+    -fx-font-size: 13px;
+    -fx-base: #ffffff;
+    -fx-background: #f6f7f9;
+    -fx-control-inner-background: #ffffff;
+    -fx-control-inner-background-alt: #fafbfc;
+    -fx-accent: #2563eb;
+    -fx-default-button: #2563eb;
+    -fx-focus-color: #2563eb;
+    -fx-faint-focus-color: #2563eb22;
+    -fx-selection-bar-non-focused: #dbe5fb;
+    -fx-hover-base: derive(-fx-base, -4%);
+    -fx-pressed-base: derive(-fx-base, -10%);
+    /* Piatto: niente sfumature, doppi bordi o riflessi sotto i bottoni. */
+    -fx-body-color: -fx-color;
+    -fx-inner-border: -fx-color;
+    -fx-outer-border: derive(-fx-color, -18%);
+    -fx-shadow-highlight-color: transparent;
+    -fx-box-border: #dde1e6;
+    -fx-text-box-border: #cdd2d8;
+    -fx-table-cell-border-color: #eef0f3;
+}
+
+/* --- Testi ------------------------------------------------------------------------- */
+
+.titolo {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+/* Gli ordini sono la prima cosa da trovare: righe più alte e testo più grande. */
+.elenco-ordini .list-cell {
+    -fx-font-size: 15px;
+    -fx-padding: 8 10 8 10;
+}
+
+.totale {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+.avviso {
+    -fx-text-fill: #b45309;
+}
+
+.placeholder > .label {
+    -fx-text-fill: #8a919c;
+}
+
+/* --- Bottoni: l'azione principale di ogni schermata in colore, le altre neutre ------- */
+
+/* Bersagli comodi anche col mouse in officina: più alti e larghi di quelli di Modena. */
+.button {
+    -fx-padding: 7 14 7 14;
+}
+
+/* Campi e tendine alti come i bottoni: nei form stanno sulla stessa riga. */
+.text-field {
+    -fx-padding: 7 8 7 8;
+}
+
+.combo-box > .list-cell {
+    -fx-padding: 7 10 7 10;
+}
+
+.button:default,
+.button.primario {
+    -fx-base: -fx-accent;
+    -fx-text-fill: white;
+}
+
+/* --- Barra dei menu ---------------------------------------------------------------- */
+
+.menu-bar {
+    -fx-background-color: -fx-background;
+    -fx-padding: 2 6 2 6;
+}
+
+/* --- Tab: piatti, quello scelto sottolineato ---------------------------------------- */
+
+.tab-pane > .tab-header-area {
+    -fx-padding: 0 0 0 8;
+}
+
+.tab-pane > .tab-header-area > .tab-header-background {
+    -fx-background-color: -fx-box-border, -fx-background;
+    -fx-background-insets: 0, 0 0 1 0;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-padding: 6 12 6 12;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab:hover {
+    -fx-background-color: #eceef1;
+}
+
+/* Dopo :hover, così il tab scelto resta sottolineato anche sotto il mouse. */
+.tab-pane > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: -fx-accent, -fx-background;
+    -fx-background-insets: 0, 0 0 2 0;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab > .tab-container > .tab-label {
+    -fx-text-fill: #5b6470;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab:selected > .tab-container > .tab-label {
+    -fx-text-fill: #111827;
+}
+
+.tab-pane > .tab-content-area {
+    -fx-background-color: -fx-background;
+}
+
+/* --- Tabelle ed elenchi: intestazione grigia, solo righe orizzontali ---------------- */
+
+.table-view .column-header-background,
+.tree-table-view .column-header-background {
+    -fx-base: #f1f3f5;
+}
+
+/* Senza righe verticali serve aria: un numero allineato a destra toccherebbe il testo accanto. */
+.table-cell,
+.tree-table-cell {
+    -fx-border-color: transparent;
+    -fx-padding: 0.166667em 6px;
+}
+
+/* --- Divisori: una riga sottile ----------------------------------------------------- */
+
+.split-pane {
+    -fx-background-color: -fx-background;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.split-pane > .split-pane-divider {
+    -fx-background-color: -fx-box-border, -fx-background;
+}
+
+.split-pane:horizontal > .split-pane-divider {
+    -fx-background-insets: 0, 0 0 0 1;
+    -fx-padding: 0 2 0 2;
+}
+
+.split-pane:vertical > .split-pane-divider {
+    -fx-background-insets: 0, 1 0 0 0;
+    -fx-padding: 2 0 2 0;
+}

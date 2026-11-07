@@ -15,10 +15,12 @@ import com.cutcalculator.persistenza.ArchivioRipristino;
 import com.cutcalculator.pianificazione.EvasioneOrdini;
 import com.cutcalculator.preventivo.Preventivo;
 import javafx.application.Application;
+import javafx.collections.ListChangeListener;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javafx.stage.Window;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -49,12 +51,31 @@ public final class GuiFx extends Application implements View {
     @Override
     public void start(Stage finestra) {
         this.finestra = finestra;
+        applicaStile();
         Catalogo catalogo = Catalogo.completo();
         ArchivioMagazzino archivio = new ArchivioMagazzino(FILE_MAGAZZINO, catalogo);
         ArchivioOrdini archivioOrdini = new ArchivioOrdini(FILE_ORDINI, catalogo);
         ArchivioImpostazioni impostazioni = new ArchivioImpostazioni(FILE_IMPOSTAZIONI);
         avvia(new Controller(catalogo, archivio, archivioOrdini, impostazioni,
                 new ArchivioCalcoli(CARTELLA_DATI), new ArchivioRipristino(CARTELLA_DATI, catalogo)));
+    }
+
+    /**
+     * Mette {@code stile.css} su ogni finestra che si apre, dialoghi compresi: ognuno ha la sua
+     * {@code Scene}, e un foglio messo solo sulla principale lascerebbe gli {@code Alert} in Modena.
+     * Solo gli {@code Stage}: i popup (tendine, menu) prendono già lo stile dal controllo che li apre.
+     */
+    private static void applicaStile() {
+        String stile = GuiFx.class.getResource("stile.css").toExternalForm();
+        Window.getWindows().addListener((ListChangeListener<Window>) cambio -> {
+            while (cambio.next()) {
+                for (Window aperta : cambio.getAddedSubList()) {
+                    if (aperta instanceof Stage && !aperta.getScene().getStylesheets().contains(stile)) {
+                        aperta.getScene().getStylesheets().add(stile);
+                    }
+                }
+            }
+        });
     }
 
     /**
@@ -74,7 +95,7 @@ public final class GuiFx extends Application implements View {
         schermata.inizializza(controller);
         finestra.setTitle("CutCalculator");
         Icone.applica(finestra);
-        finestra.setScene(new Scene(radice, 1100, 720));
+        finestra.setScene(new Scene(radice, 1280, 720));
         finestra.show();
     }
 
