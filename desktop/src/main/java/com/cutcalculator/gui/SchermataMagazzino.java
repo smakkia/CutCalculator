@@ -13,10 +13,12 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.ChoiceDialog;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Label;
 import javafx.scene.control.SpinnerValueFactory;
 import javafx.scene.control.Spinner;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
@@ -46,6 +48,7 @@ public final class SchermataMagazzino {
     @FXML private TextField campoLunghezza;
     @FXML private Spinner<Integer> campoQuantita;
     @FXML private Label riepilogo;
+    @FXML private ContextMenu menuPezzo;
 
     private final ObservableList<Avanzo> righe = FXCollections.observableArrayList();
     private Controller controller;
@@ -67,6 +70,13 @@ public final class SchermataMagazzino {
         tabella.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         tabella.setItems(righe);
         tabella.setPlaceholder(new Label("Magazzino vuoto: aggiungi un pezzo qui sotto."));
+        tabella.setRowFactory(t -> new TableRow<>() {
+            @Override
+            protected void updateItem(Avanzo avanzo, boolean vuota) {
+                super.updateItem(avanzo, vuota);
+                setContextMenu(vuota || avanzo == null ? null : menuPezzo);
+            }
+        });
 
         campoQuantita.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 999, 1));
         sceltaSistema.setConverter(Campi.converter(s -> s.nome() + " (" + s.famiglia() + ")"));

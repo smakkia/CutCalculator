@@ -15,10 +15,13 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextInputDialog;
 
@@ -54,6 +57,9 @@ public final class SchermataOrdini {
     @FXML private TableColumn<Serramento, String> colonnaHF;
     @FXML private TableColumn<Serramento, String> colonnaQuantita;
     @FXML private TableColumn<Serramento, String> colonnaVarianti;
+    @FXML private ContextMenu menuOrdine;
+    @FXML private ContextMenu menuSerramento;
+    @FXML private MenuItem voceRipristina;
 
     private final ObservableList<Ordine> daCalcolare = FXCollections.observableArrayList();
     private final ObservableList<Ordine> calcolati = FXCollections.observableArrayList();
@@ -93,6 +99,15 @@ public final class SchermataOrdini {
         tabellaSerramenti.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         tabellaSerramenti.setItems(serramenti);
         tabellaSerramenti.setPlaceholder(new Label("Ordine vuoto: aggiungi un serramento."));
+        tabellaSerramenti.setRowFactory(tabella -> new TableRow<>() {
+            @Override
+            protected void updateItem(Serramento serramento, boolean vuota) {
+                super.updateItem(serramento, vuota);
+                setContextMenu(vuota || serramento == null ? null : menuSerramento);
+            }
+        });
+        // Acceso e spento insieme al bottone, che sa già quando il ripristino ha senso.
+        voceRipristina.disableProperty().bind(bottoneRipristina.disableProperty());
     }
 
     /**
@@ -109,6 +124,7 @@ public final class SchermataOrdini {
                 super.updateItem(ordine, vuota);
                 setText(vuota || ordine == null ? null
                         : ordine.nome() + "  (" + ordine.totaleSerramenti() + " serramenti)");
+                setContextMenu(vuota || ordine == null ? null : menuOrdine);
             }
         });
         elenco.getSelectionModel().selectedItemProperty()

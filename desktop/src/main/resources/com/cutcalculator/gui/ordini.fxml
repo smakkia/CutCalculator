@@ -2,9 +2,12 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ContextMenu?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.SeparatorMenuItem?>
 <?import javafx.scene.control.SplitPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
@@ -16,6 +19,26 @@
 <SplitPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
            fx:controller="com.cutcalculator.gui.SchermataOrdini"
            dividerPositions="0.3">
+    <!-- Menu del tasto destro: le azioni dei bottoni sull'elemento cliccato, che il clic destro
+         seleziona. SchermataOrdini li aggancia alle sole righe piene. -->
+    <fx:define>
+        <ContextMenu fx:id="menuOrdine">
+            <items>
+                <MenuItem text="Rinomina" onAction="#rinominaOrdine"/>
+                <MenuItem text="Rimuovi" onAction="#rimuoviOrdine"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Aggiungi serramento" onAction="#aggiungiSerramento"/>
+                <MenuItem text="Vedi calcolo dell'ordine" onAction="#vediCalcolo"/>
+                <MenuItem fx:id="voceRipristina" text="Ripristina ordine" onAction="#ripristinaOrdine"/>
+            </items>
+        </ContextMenu>
+        <ContextMenu fx:id="menuSerramento">
+            <items>
+                <MenuItem text="Modifica serramento" onAction="#modificaSerramento"/>
+                <MenuItem text="Rimuovi serramento" onAction="#rimuoviSerramento"/>
+            </items>
+        </ContextMenu>
+    </fx:define>
     <items>
         <!-- Allargando o stringendo la finestra cambia solo la parte dei serramenti: l'elenco
              ordini tiene la sua larghezza, se no i suoi bottoni diventano "...". -->
